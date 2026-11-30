@@ -6,7 +6,7 @@ addpath(fullfile(rootDir, 'src'));
 addpath(fullfile(rootDir, 'models'));
 addpath(fullfile(rootDir, 'results'));
 
-% 1. Populate IEEE 9-bus steady-state parameters in base workspace
+% Populate IEEE 9-bus steady-state parameters in base workspace
 initPath = fullfile(rootDir, 'models', 'ieee9_init_state.mat');
 if isfile(initPath)
     S_init = load(initPath);
@@ -39,21 +39,23 @@ elseif ~isfile(initPath)
     error('Missing both src/td3_ieee9_build.m and models/ieee9_init_state.mat.');
 end
 
-% Ensure a0 is a [2x1] double column vector matching RL Agent Output Port 1
+% Force a0 to a [2x1] double column vector (fallback [1.0; 1.0] if absent)
 if evalin('base', 'exist(''a0'', ''var'')')
     a0_val = double(evalin('base', 'a0'));
-    if isscalar(a0_val), a0_val = [a0_val; a0_val]; end
-    if numel(a0_val) == 3, a0_val = a0_val(2:3); end
-    assignin('base', 'a0', reshape(a0_val, 2, 1));
+else
+    a0_val = [1.0; 1.0];
 end
+if isscalar(a0_val), a0_val = [a0_val; a0_val]; end
+if numel(a0_val) == 3, a0_val = a0_val(2:3); end
+assignin('base', 'a0', reshape(a0_val, 2, 1));
 
-% 2. Load best trained TD3 agent (Seed 2) and disable exploration noise
+% Load best trained TD3 agent (Seed 2) and disable exploration noise
 S_ag = load(fullfile(rootDir, 'models', 'td3_agent_best_s2.mat'));
 td3Agent = S_ag.td3Agent;
 if isprop(td3Agent, 'UseExplorationPolicy'), td3Agent.UseExplorationPolicy = false; end
 assignin('base', 'td3Agent', td3Agent);
 
-% 3. Open Simulink model, run 55 s closed-loop simulation, and open voltage scope
+% Open Simulink model, update diagram, and run closed-loop simulation
 mdlPath = fullfile(rootDir, 'models', 'TD3_IEEE9_Model.slx');
 [~, mdlName] = fileparts(mdlPath);
 load_system(mdlPath);

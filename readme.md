@@ -1,7 +1,7 @@
 # TD3-Based Voltage Regulation of the IEEE 9-Bus Power System using Generator Excitation Control
 
-[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=Rajubahardar/ieee9-td3-voltage-control)
-![Release](https://img.shields.io/badge/Release-v1.0.0%20(Nov%202026)-1E3A5F?style=flat)
+[![View on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://www.mathworks.com/matlabcentral/fileexchange/185327-td3-based-voltage-regulation-of-the-ieee-9-bus-power-system-using-generator-excitation-control) [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=Rajubahardar/ieee9-td3-voltage-control)
+![Release](https://img.shields.io/badge/Release-v1.0.1%20(Nov%202026)-1E3A5F?style=flat)
 ![Grid Model](https://img.shields.io/badge/Grid%20Model-WSCC%209--Bus%20%7C%203%20Gen%20%7C%2060%20Hz-2E7D32?style=flat)<br>
 ![RL Controller](https://img.shields.io/badge/RL%20Controller-TD3%20Actor--Critic%20(Vref)-6A1B9A?style=flat)
 [![Report](https://img.shields.io/badge/Report-Technical%20Report%20(.pdf)-1565C0?style=flat)](docs/technical_report.pdf)
