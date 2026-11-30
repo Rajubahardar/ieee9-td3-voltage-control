@@ -1,0 +1,17 @@
+# MATLAB & Simulink build / autosave artifacts
+*.asv
+*.m~
+*.autosave
+*.slxc
+*.mex*
+slprj/
+codegen/
+
+# Temporary local training outputs (keep pre-trained best model in models/)
+runs/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
